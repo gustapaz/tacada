@@ -1,0 +1,725 @@
+@charset "UTF-8";
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #193e34;
+  background: #c1dfd1;
+  font-synthesis: none;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  min-height: 44px;
+  padding: 8px 13px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible,
+#field:focus-visible {
+  outline: 3px solid #a2442e;
+  outline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+header,
+main,
+footer {
+  max-width: 1400px;
+  margin: auto;
+  padding-left: 45px;
+  padding-right: 45px;
+}
+header {
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid #193e342e;
+}
+.brand {
+  font-size: 39px;
+  letter-spacing: -3px;
+  font-weight: 900;
+  font-style: italic;
+  color: inherit;
+  text-decoration: none;
+}
+.brand span {
+  font-style: normal;
+  color: #b25137;
+  margin-left: 8px;
+  font-size: 30px;
+}
+.header-note {
+  font: 9px/1.5 monospace;
+  letter-spacing: 1px;
+}
+nav {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+nav button {
+  font-size: 11px;
+  border-radius: 40px;
+}
+nav button:hover {
+  background: #193e340c;
+}
+nav button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px #193e3460;
+}
+nav span {
+  border: 1px solid #193e3460;
+  border-radius: 50%;
+  padding: 1px 5px;
+  margin-left: 5px;
+}
+.course-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 25px 0 0;
+}
+.eyebrow {
+  font: 9px/1.5 monospace;
+  letter-spacing: 1.2px;
+  margin: 0 0 7px;
+}
+h1 {
+  font-size: clamp(30px, 3.6vw, 51px);
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin: 0;
+  font-weight: 500;
+}
+.par {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.par span {
+  font: 10px monospace;
+  letter-spacing: 2px;
+}
+.par strong {
+  font-size: 43px;
+  font-weight: 400;
+  letter-spacing: -3px;
+  line-height: 1;
+}
+.court {
+  position: relative;
+}
+.vertical-label {
+  position: absolute;
+  left: 0;
+  top: 140px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font: 9px monospace;
+  letter-spacing: 2px;
+  opacity: 0.6;
+}
+.hole-badge {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.hole-badge span {
+  font: 9px monospace;
+  letter-spacing: 2px;
+}
+.hole-badge strong {
+  font-size: 70px;
+  font-weight: 400;
+  letter-spacing: -5px;
+  line-height: 1.1;
+}
+.hole-badge small {
+  font: 10px monospace;
+  align-self: end;
+}
+#field {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  outline-offset: -14px;
+}
+#canvas-host {
+  aspect-ratio: 900/560;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+#load {
+  position: absolute;
+  inset: 30% 15%;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.7;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+#load button {
+  border: 1px solid;
+  border-radius: 30px;
+}
+#result {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(410px, 85%);
+  background: #f7f4de;
+  padding: 30px 34px;
+  border-radius: 12px;
+  box-shadow: 0 18px 0 -5px #1c4a3b26;
+  text-align: center;
+}
+#result h2 {
+  font-size: 35px;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  margin: 13px 0;
+}
+#result p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+#result .primary {
+  width: 100%;
+  margin-top: 20px;
+  justify-content: center;
+}
+.field-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: center;
+  font: 10px/1.5 monospace;
+  padding: 0 0 18px;
+  color: #345e4d;
+}
+.field-foot > span:first-child {
+  max-width: 650px;
+}
+#coordinate {
+  white-space: nowrap;
+  font-size: 9px;
+}
+.shot-console {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  border-top: 1px solid #193e3445;
+  border-bottom: 1px solid #193e3445;
+  padding: 18px 0;
+}
+.shot-count {
+  margin-right: auto;
+  min-width: 160px;
+}
+.shot-count > span {
+  font: 8px monospace;
+  letter-spacing: 1px;
+}
+.shot-count strong {
+  display: block;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -2px;
+}
+.shot-count small {
+  font: 11px monospace;
+  letter-spacing: 0;
+  margin-left: 5px;
+}
+.angle-control,
+.power-control {
+  font: 8px monospace;
+  letter-spacing: 1px;
+}
+.angle-control > div,
+.power-control > div {
+  display: flex;
+  align-items: center;
+}
+.shot-console input[type="number"] {
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #193e3440;
+  width: 78px;
+  min-height: 44px;
+  outline-offset: 0;
+}
+.shot-console input[type="range"] {
+  accent-color: #1c5140;
+  max-width: 160px;
+  width: 12vw;
+  height: 44px;
+}
+.primary {
+  background: #204c3c;
+  color: #f5f1da;
+  border-radius: 40px;
+  padding: 14px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 12px;
+  min-width: 150px;
+  min-height: 48px;
+}
+.primary:hover:enabled {
+  background: #2d634f;
+}
+#pause {
+  font-size: 11px;
+}
+kbd {
+  font: 8px monospace;
+  border: 1px solid #193e3470;
+  padding: 3px 5px;
+  margin-left: 8px;
+}
+.status-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 4px 0;
+}
+#status {
+  font: 10px/1.5 monospace;
+  max-width: 650px;
+}
+#rescue,
+#restart {
+  font-size: 10px;
+}
+.scorecard {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 20px 0 25px;
+}
+.score-intro {
+  width: 160px;
+  flex-shrink: 0;
+}
+.score-intro h2 {
+  font: 10px monospace;
+  letter-spacing: 1px;
+  margin: 0 0 7px;
+}
+.score-intro p {
+  font:
+    italic 19px Georgia,
+    serif;
+  margin: 0;
+}
+.scorecard #card {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 1px solid #193e3445;
+  border-bottom: 1px solid #193e3445;
+}
+.score-cell {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+  border-left: 1px solid #193e3445;
+  padding: 10px 5px;
+}
+.score-cell:last-child {
+  border-right: 1px solid #193e3445;
+}
+.score-cell > span {
+  font: 9px monospace;
+  letter-spacing: 1px;
+}
+.score-cell strong {
+  font-size: 22px;
+  font-weight: 400;
+}
+.score-cell small {
+  font: 8px monospace;
+  opacity: 0.7;
+}
+.score-cell.current {
+  background: #edf4df80;
+}
+.total {
+  min-width: 145px;
+  text-align: right;
+}
+.total > span {
+  font: 8px monospace;
+  letter-spacing: 1px;
+}
+.total strong {
+  display: block;
+  font-size: 44px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -2px;
+}
+.total small {
+  font: 8px monospace;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  border-top: 1px solid #193e3433;
+  padding-top: 17px;
+  padding-bottom: 22px;
+  font: 8px/1.5 monospace;
+  letter-spacing: 0.6px;
+  color: #42634e;
+}
+dialog {
+  background: #f7f4de;
+  color: #193e34;
+  border: 1px solid #8da892;
+  border-radius: 18px;
+  padding: 35px;
+  max-width: 530px;
+  width: calc(100% - 32px);
+  max-height: 85dvh;
+}
+dialog::backdrop {
+  background: #173e3480;
+  backdrop-filter: blur(7px);
+}
+dialog h2 {
+  font:
+    38px/1.02 Georgia,
+    serif;
+  letter-spacing: -1.5px;
+  margin: 18px 0 25px;
+}
+dialog li,
+dialog p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+dialog li {
+  margin-bottom: 9px;
+}
+dialog ol {
+  padding-left: 20px;
+}
+dialog .primary {
+  width: 100%;
+  margin-top: 22px;
+  justify-content: center;
+}
+.reduced * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 1100px) {
+  header,
+  main,
+  footer {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+  .hole-badge {
+    top: 12px;
+  }
+  .hole-badge strong {
+    font-size: 45px;
+  }
+  .vertical-label {
+    display: none;
+  }
+  #field {
+    max-width: 900px;
+  }
+  .shot-console {
+    gap: 18px;
+  }
+  .shot-count {
+    min-width: 120px;
+  }
+  .score-intro {
+    width: 120px;
+  }
+  .total {
+    min-width: 110px;
+  }
+  .field-foot {
+    display: block;
+  }
+  .field-foot > span {
+    display: block;
+  }
+  #coordinate {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 700px) {
+  header,
+  main,
+  footer {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+  header {
+    min-height: 100px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+  .brand {
+    font-size: 31px;
+  }
+  .header-note {
+    margin-left: auto;
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+  nav {
+    width: 100%;
+    margin: 0;
+    justify-content: space-between;
+    gap: 0;
+  }
+  nav button {
+    font-size: 10px;
+    min-height: 44px;
+    padding: 7px 8px;
+  }
+  .course-heading {
+    padding-top: 22px;
+    align-items: center;
+    gap: 15px;
+  }
+  .eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+  h1 {
+    font-size: 28px;
+    letter-spacing: -1.2px;
+  }
+  .par {
+    gap: 5px;
+  }
+  .par span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .par strong {
+    font-size: 30px;
+    letter-spacing: -1.5px;
+  }
+  .hole-badge {
+    position: static;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    margin: 18px 0 0;
+  }
+  .hole-badge span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .hole-badge strong {
+    font: 16px monospace;
+    letter-spacing: -1px;
+  }
+  .hole-badge small {
+    font-size: 8px;
+    align-self: auto;
+  }
+  #field {
+    margin-top: 0;
+    margin-left: -12px;
+    margin-right: -12px;
+  }
+  #result {
+    padding: 15px 17px;
+    width: 70%;
+    border-radius: 9px;
+  }
+  #result .eyebrow {
+    font-size: 7px;
+  }
+  #result h2 {
+    font-size: 25px;
+    margin: 8px 0;
+  }
+  #result p:not(.eyebrow) {
+    font-size: 10px;
+    line-height: 1.35;
+    margin: 8px 0;
+  }
+  #result .primary {
+    margin-top: 10px;
+    min-height: 44px;
+    font-size: 10px;
+  }
+  .field-foot {
+    padding: 12px 0 15px;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+  #coordinate {
+    font-size: 8px;
+    margin-top: 7px;
+  }
+  .shot-console {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 13px 18px;
+    padding: 16px 0;
+  }
+  .shot-count {
+    min-width: 0;
+  }
+  .shot-count > span {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+  .shot-count strong {
+    font-size: 32px;
+  }
+  .shot-count small {
+    font-size: 9px;
+  }
+  .shot-console input[type="number"] {
+    font-size: 18px;
+    width: 70px;
+    min-height: 44px;
+  }
+  .angle-control,
+  .power-control {
+    font-size: 8px;
+  }
+  .shot-console input[type="range"] {
+    grid-column: 1/-1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    min-height: 44px;
+  }
+  .shot-console .primary {
+    grid-column: 1 / span 2;
+    min-width: 0;
+    min-height: 48px;
+  }
+  .shot-console #pause {
+    grid-column: 3;
+    font-size: 10px;
+    min-height: 48px;
+    padding: 5px;
+  }
+  .status-line {
+    display: block;
+    padding: 9px 0 0;
+  }
+  #status {
+    font-size: 9px;
+    min-height: 28px;
+    margin: 0;
+  }
+  .status-line > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #rescue,
+  #restart {
+    padding: 8px 0;
+    font-size: 9px;
+    min-height: 44px;
+  }
+  .scorecard {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    padding: 17px 0 22px;
+  }
+  .score-intro {
+    width: auto;
+  }
+  .score-intro h2 {
+    font-size: 9px;
+  }
+  .score-intro p {
+    font-size: 17px;
+  }
+  #card {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .total {
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .total strong {
+    font-size: 30px;
+  }
+  .total small {
+    font-size: 7px;
+  }
+  .score-cell {
+    gap: 6px;
+    padding: 9px 4px;
+  }
+  .score-cell strong {
+    font-size: 20px;
+  }
+  .score-cell small {
+    font-size: 7px;
+  }
+  footer {
+    font-size: 7px;
+    gap: 20px;
+    letter-spacing: 0.3px;
+  }
+  dialog {
+    padding: 26px;
+  }
+  dialog h2 {
+    font-size: 32px;
+  }
+}
