@@ -6,6 +6,8 @@
 
 Minigolfe de precisão em seis quadras abstratas. Mire, dose a força e encontre uma rota entre muros, areia e pilares. Circuito completo com cartão de tacadas, vitória/derrota e recordes locais. Sem conta ou backend.
 
+![Quadra final na demonstração publicada](docs/public-gameplay.png)
+
 ## Como jogar
 
 - Puxe a partir da bola na direção contrária à tacada e solte. A linha pontilhada indica apenas a direção inicial, sem prever rebotes.

@@ -14,7 +14,13 @@
 
 Build TypeScript/Vite concluído; `npm audit` sem achados. Somente export `dist/` será servido; sem testes/docs/TS/ambientes/`.git`. Arte/fontes não pedem rede externa. Licenças de todas as dependências de produção preservadas. Nenhuma chave, conta de jogador, backend, API de consumo, dados pessoais de demonstração ou trial.
 
-GitHub Pages de repositório público disponível no plano gratuito, conforme https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages. Sem cartão/faturamento contratado. Verificação final de staged/histórico/build/clone remoto, autoria, deploy e campanha pública registrada antes da entrega.
+GitHub Pages de repositório público disponível no plano gratuito, conforme https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages. Sem cartão/faturamento contratado.
+
+- Implementação `b90b6be44fb8b6ddd972b3dab91125b0c8685d72`: testes, auditoria, build e deploy aprovados no run `41459949106`. O acabamento posterior só acrescenta documentação/evidências, sem alterar o runtime.
+- Circuito completo em https://gustapaz.github.io/tacada/ pelos controles normais: 15 tacadas, cartão 1 / 2 / 2 / 1 / 5 / 4. Primeira pista animada normalmente; demais com Menos movimento. Vitória, novo circuito, pausa por P, Escape e recorde 15 preservado após reload conferidos. Evidências `public-gameplay.png` e `public-victory.png`.
+- Os 11 arquivos públicos do export (570.891 bytes sem compressão, incluindo chunks opcionais e licenças) foram baixados e comparados byte a byte com o build local: iguais. Não alegar que todo chunk opcional é baixado em uma partida. Sem mapas de código/TS/docs/testes/`.git` no export. Recibo de hashes fora do repositório.
+- Gitleaks 8.30.1 com configuração padrão confiável externa ao projeto, sem supressões locais: staged antes de commit, histórico, build e clone remoto novo sem achados de segredos. Lista de arquivos, lockfile, configuração e workflow revisados. Alterações documentais passam novamente pela verificação antes do push.
+- Repositório público `gustapaz/tacada`, proteções gratuitas de secret scanning/push protection e alertas/atualizações de segurança habilitadas. Só `gustapaz` na API de contribuidores. Autor e committer `Gustavo Paz <96732649+gustapaz@users.noreply.github.com>`, sem coautores adicionados.
 
 ## Limites
 
